@@ -1,0 +1,36 @@
+type: "orchestration"
+version: "1.0"
+pipeline:
+  components:
+    Start:
+      type: "start"
+      transitions:
+        unconditional:
+        - "Sleep"
+      parameters:
+        componentName: "Start"
+      postProcessing:
+        updateOutputMessage:
+        updateScalarVariables:
+        updateGridVariables:
+    Sleep:
+      type: "sleep"
+      parameters:
+        componentName: "Sleep"
+        sleepTimeMs: "10000"
+      postProcessing:
+        updateOutputMessage:
+        updateScalarVariables:
+        updateGridVariables:
+design:
+  components:
+    Start:
+      position:
+        x: 0
+        "y": 0
+      tempMetlId:
+    Sleep:
+      position:
+        x: 100
+        "y": -10
+      tempMetlId:
